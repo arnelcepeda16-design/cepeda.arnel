@@ -1,98 +1,296 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Resume</title>
-  <style>
-    body {
-  font-family: Arial, sans-serif;
-  background: #eef1f5;
-  color: #222;
-  margin: 0;
-  padding: 16px;
-}
-.resume {
-  max-width: 700px;
-  margin: 0 auto;
-  background: #fff;
-  padding: 24px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-header {
-  text-align: center;
-  border-bottom: 3px solid #3366cc;
-  padding-bottom: 16px;
-}
-h1 { margin: 0; color: #3366cc; }
-.title { font-size: 18px; margin: 4px 0; }
-.contact { font-size: 14px; color: #666; margin: 0; }
-h2 {
-  color: #3366cc;
-  border-bottom: 1px solid #ddd;
-  padding-bottom: 4px;
-  margin-top: 24px;
-}
-h3 { margin: 12px 0 2px; font-size: 16px; }
-.date { font-size: 13px; color: #888; }
-ul { margin: 6px 0; padding-left: 20px; }
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.photo {
-  width: 150px;
-  height: 150px;
-  object-fit: cover;
-  object-position: center top;
-  border-radius: 6px;
-  border: 4px solid #3366cc;
-  margin-bottom: 10px;
-}
-  </style>
-  
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnel A. Cepeda Jr. | My Autobiography</title>
+<style>
+  :root {
+    --bg: #090c1f;
+    --panel: #121733;
+    --line: #2a3260;
+    --text: #e6e9ff;
+    --muted: #9aa3d4;
+    --blue: #38b6ff;
+    --purple: #9b6bff;
+    --grad: linear-gradient(135deg, #38b6ff, #9b6bff);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.65;
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(rgba(56,182,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,182,255,.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  h1, h2, h3 { margin: 0; line-height: 1.2; }
+  p { margin: 0 0 14px; }
+  a { color: var(--blue); }
+  a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+  .mono { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+
+  /* NAVIGATION */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: rgba(9,12,31,.92);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { color: var(--blue); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 14px; overflow-x: auto; }
+  .nav li a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .nav li a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { text-align: center; padding: 48px 16px 56px; }
+  .photo-wrap {
+    width: 200px; height: 200px; margin: 0 auto;
+    padding: 4px; border-radius: 12px;
+    background: var(--grad);
+    box-shadow: 0 0 32px rgba(155,107,255,.55);
+  }
+  .photo {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+    border-radius: 9px; background: var(--panel); display: block;
+  }
+  .hero .prompt { color: var(--blue); margin: 24px 0 6px; font-size: 14px; }
+  .hero h1 {
+    font-size: 2.3rem;
+    background: var(--grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .cursor {
+    display: inline-block; width: 10px; height: 1em; margin-left: 4px;
+    background: var(--purple); vertical-align: -2px;
+    animation: blink 1s steps(2, start) infinite;
+  }
+  @keyframes blink { to { visibility: hidden; } }
+  .tagline { color: var(--muted); max-width: 36ch; margin: 12px auto 24px; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 8px;
+    background: var(--grad); color: #0b0f26; font-weight: 700; text-decoration: none;
+    box-shadow: 0 0 18px rgba(56,182,255,.4);
+  }
+  .btn:hover { box-shadow: 0 0 26px rgba(155,107,255,.7); }
+
+  /* SECTIONS */
+  main { max-width: 780px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 40px 0 6px; }
+  h2 { font-size: 1.6rem; margin-bottom: 18px; }
+  h2::before { content: "// "; color: var(--purple); font-family: ui-monospace, Consolas, monospace; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  /* CODE CARD (ABOUT) */
+  .code { overflow-x: auto; font-size: 14px; line-height: 1.7; margin-top: 16px; }
+  .code .k { color: var(--blue); }
+  .code .s { color: #c6a8ff; }
+  .code .c { color: #6b75ad; }
+
+  /* TIMELINE */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--line); }
+  .timeline li { position: relative; padding: 0 0 22px 18px; }
+  .timeline li::before {
+    content: ""; position: absolute; left: -29px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--grad); box-shadow: 0 0 12px var(--purple);
+  }
+  .timeline .year { color: var(--blue); font-size: 13px; }
+  .timeline h3 { font-size: 1.1rem; margin: 2px 0 4px; }
+  .timeline p { margin: 0; color: var(--muted); }
+
+  /* EDUCATION */
+  .edu { margin-bottom: 12px; border-left: 4px solid var(--purple); }
+  .edu h3 { font-size: 1.05rem; }
+  .edu .date { color: var(--muted); font-size: 14px; }
+
+  /* SKILLS */
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .skills li {
+    padding: 7px 14px; border-radius: 6px; font-size: 15px;
+    background: rgba(56,182,255,.1);
+    border: 1px solid var(--blue);
+  }
+  .skills li:nth-child(even) { background: rgba(155,107,255,.12); border-color: var(--purple); }
+
+  /* GOALS */
+  .two-col { display: grid; gap: 14px; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card ul { margin: 0; padding-left: 20px; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-list { list-style: none; padding: 0; margin: 0 0 16px; }
+  .contact-list li { padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 48px; padding: 22px 16px; text-align: center;
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 14px;
+    background: var(--panel);
+  }
+
+  @media (min-width: 700px) {
+    .hero h1 { font-size: 3.2rem; }
+    .two-col { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cursor { animation: none; }
+  }
+</style>
 </head>
 <body>
-  </body>
-</html>
-<div class="resume">
-<header>
-  <img src= "https://i.postimg.cc/67HmpY0j/photo.jpg" alt="Profile photo" class="photo">
-  <h1>Arnel A. Cepeda Jr.</h1>
-  <p class="contact"> arnelcepeda16@gmail.com · 09604307683 · Maypajo Caloocan City, Philippines </p>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <a class="logo mono" href="#top">&lt;arnel/&gt;</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#story">Story</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#goals">Goals</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="photo-wrap">
+    <img class="photo" src="://i.postimg.cc/https67HmpY0j/photo.jpg" alt="Photo of Arnel A. Cepeda Jr.">
+  </div>
+  <p class="prompt mono">&gt; hello, world. I am</p>
+  <h1>Arnel A. Cepeda Jr.<span class="cursor"></span></h1>
+  <p class="tagline">College student. Hardworking, ready to learn, and glad you stopped by.</p>
+  <a class="btn" href="#story">Read my story</a>
 </header>
-  
 
-  <section>
-    <h2> OBJECTIVE</h2>
-    <p>A dedicated college student eager to apply my knowledge, develop practical skills, and gain valuable work experience. I am willing to learn, adapt to new environments, and fulfill my responsibilities with commitment. responsible and motivated with a positive attitude and willingness to learn. Able to work well with others and follow instructions carefully.</p>
+<main>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hi, I am Arnel A. Cepeda Jr. I am a dedicated college student eager to apply what I learn and keep growing. I work well with others, listen carefully to instructions, and finish what I start.</p>
+    <p>I am studying BTVTED Computer Programming at the Technological University of the Philippines. Outside of school, I enjoy playing basketball and listening to music.</p>
+    <div class="card code mono">
+<span class="c">// my profile</span><br>
+<span class="k">const</span> me = {<br>
+&nbsp;&nbsp;name: <span class="s">"Arnel A. Cepeda Jr."</span>,<br>
+&nbsp;&nbsp;role: <span class="s">"BTVTED Computer Programming Student"</span>,<br>
+&nbsp;&nbsp;school: <span class="s">"Technological University of the Philippines"</span>,<br>
+&nbsp;&nbsp;learning: <span class="k">true</span><br>
+};
+    </div>
   </section>
 
-  <section>
-    <h2>Experience</h2>
-    <div class="item">
-      <span class="date">I am a hardworking and responsible individual who is eager to learn new skills and gain work experience. I am willing to be trained and improve myself in a professional environment. I’m currently no job experience, but I’m willing to learn something new about Job and willingness.
-    </div>
-    <div class="item">
-    </div>
+  <!-- MY STORY (TIMELINE) -->
+  <section id="story">
+    <h2>My Story</h2>
+    <ul class="timeline">
+      <li>
+        <span class="year mono">November 30, 2008</span>
+        <h3>Where my story began</h3>
+        <p>I was born in Caloocan City, Metro Manila. My mother's hometown is Cebu City, and my father's is in Antique.</p>
+      </li>
+      <li>
+        <span class="year mono">Childhood</span>
+        <h3>Growing up</h3>
+        <p>My childhood memories are very special to me. I had so many things to do outside with my friends. There were no problems back then, just playing, and I loved playing with them.</p>
+      </li>
+      <li>
+        <span class="year mono">High school</span>
+        <h3>Learning who I am</h3>
+        <p>I learned a lot during my high school life, and I will keep many memories in my heart. I am thankful for the friends who were with me on my high school journey.</p>
+      </li>
+      <li>
+        <span class="year mono">Now</span>
+        <h3>Technological University of the Philippines</h3>
+        <p>I am currently studying BTVTED Computer Programming. I want to learn more and keep improving in this course. I hope to achieve my goals and become a successful person in the future.</p>
+      </li>
+    </ul>
   </section>
 
-  <section>
+  <!-- EDUCATION -->
+  <section id="education">
     <h2>Education</h2>
-    <div class="item">
-      <h3>Graduated in Arellano University Juan Sumulong Campus</h3>
-      <span class="date">2025 - 2026</span>
+    <div class="card edu">
+      <h3>Technological University of the Philippines</h3>
+      <span class="date mono">Currently studying: BTVTED Computer Programming</span>
     </div>
-    
-  <section>
-  <h2>Skills</h2>
-  <p class="skills">
-    <span>Teamwork and Cooperation,</span>
-    <span>Organized,</span>
-    <span>Good Listening to Instructions,</span>
-    <span>Willingness to Learn,</span>
-    <span>Time Management</span>
-  </p>
+    <div class="card edu">
+      <h3>Arellano University, Juan Sumulong Campus</h3>
+      <span class="date mono">Graduated</span>
+    </div>
   </section>
-</div>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul class="skills">
+      <li>Teamwork and Cooperation</li>
+      <li>Organized</li>
+      <li>Good Listening to Instructions</li>
+      <li>Willingness to Learn</li>
+      <li>Time Management</li>
+    </ul>
+  </section>
+
+  <!-- GOALS & HOBBIES -->
+  <section id="goals">
+    <h2>Goals and Hobbies</h2>
+    <div class="two-col">
+      <div class="card">
+        <h3>My goals</h3>
+        <ul>
+          <li>Finish my college degree</li>
+          <li>Become successful in life</li>
+          <li>Have a big, happy family</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What I enjoy</h3>
+        <ul>
+          <li>Playing basketball</li>
+          <li>Watching reels and websites</li>
+          <li>Listening to music</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>Want to say hello or work together? Reach me here:</p>
+    <ul class="contact-list">
+      <li>Email: <a href="mailto:arnelcepeda16@gmail.com">arnelcepeda16@gmail.com</a></li>
+      <li>Phone: 09604307683</li>
+      <li>Facebook: <a href="https://www.facebook.com/share/19qSNHeoYa/" target="_blank" rel="noopener">My Facebook profile</a></li>
+    </ul>
+    <a class="btn" href="mailto:arnelcepeda16@gmail.com">Send me an email</a>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 Arnel A. Cepeda Jr. All rights reserved.</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
+
+</body>
+  </html>
+          
